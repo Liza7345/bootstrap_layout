@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebPets - Карточка животного</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        .nav-link {
+            font-weight: 500;
+        }
+        .animal-detail-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="index.html">WebPets</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Главная</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">О нас</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Услуги
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item" href="#">Выгул собак</a></li>
+                  <li><a class="dropdown-item" href="#">Передержка</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Ветеринарная помощь</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="search.html">Поиск животных</a>
+              </li>
+            </ul>
+            <form class="d-flex">
+              <input class="form-control me-2" type="search" placeholder="Поиск" aria-label="Search">
+              <button class="btn btn-outline-primary" type="submit">Найти</button>
+            </form>
+            <a href="login.html" class="btn btn-primary ms-2">Вход</a>
+          </div>
+        </div>
+      </nav>
+
+    <!-- Страница карточки животного -->
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-md-6">
+                <img id="animal-image" src="image/Кролик.jpg" class="animal-detail-img" alt="Животное">
+            </div>
+            <div class="col-md-6">
+                <h2 id="animal-name">Банни</h2>
+                <p id="animal-type" class="text-muted">Кролик • Найден 15.05.2023</p>
+                <p id="animal-description">Милый и пушистый кролик был найден в парке "Сокольники". Он очень дружелюбный и любит внимание. Идеально подойдет для семьи с детьми.</p>
+                <ul class="list-group mb-4">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Пол:</span>
+                        <span id="animal-gender">Самец</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Возраст:</span>
+                        <span id="animal-age">Примерно 2 года</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Размер:</span>
+                        <span id="animal-size">Средний</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Место находки:</span>
+                        <span id="animal-location">Парк "Сокольники"</span>
+                    </li>
+                </ul>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">Связаться с нашедшим</button>
+                    <a href="search.html" class="btn btn-outline-secondary">Вернуться к поиску</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Данные о животных
+        const animalsData = {
+            rabbit: {
+                name: "Банни",
+                type: "Кролик",
+                foundDate: "15.05.2023",
+                description: "Милый и пушистый кролик был найден в парке 'Сокольники'. Он очень дружелюбный и любит внимание. Идеально подойдет для семьи с детьми.",
+                gender: "Самец",
+                age: "Примерно 2 года",
+                size: "Средний",
+                location: "Парк 'Сокольники'",
+                image: "image/Кролик.jpg"
+            },
+            hedgehog: {
+                name: "Ёжик",
+                type: "Ёж",
+                foundDate: "10.06.2023",
+                description: "Колючий, но очень дружелюбный ёжик. Найден в районе Отрадное. Любит яблоки и молоко, хорошо ладит с другими животными.",
+                gender: "Самец",
+                age: "Примерно 1 год",
+                size: "Маленький",
+                location: "Район Отрадное",
+                image: "image/Ёжик.jpg"
+            },
+            snake: {
+                name: "Зоя",
+                type: "Змея",
+                foundDate: "22.04.2023",
+                description: "Экзотическая змея для любителей необычных питомцев. Найдена в Битцевском парке. Спокойная и неагрессивная.",
+                gender: "Самка",
+                age: "Примерно 3 года",
+                size: "Средний",
+                location: "Битцевский парк",
+                image: "image/Змея.jpg"
+            },
+            raccoon: {
+                name: "Рокки",
+                type: "Енот",
+                foundDate: "05.07.2023",
+                description: "Любознательный и активный енот-полоскун. Найден в районе Кунцево. Очень умный и легко обучается.",
+                gender: "Самец",
+                age: "Примерно 1.5 года",
+                size: "Средний",
+                location: "Район Кунцево",
+                image: "image/Енот.jpg"
+            }
+        };
+
+        // Получаем параметр из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const animalType = urlParams.get('animal') || 'rabbit';
+        
+        // Заполняем данные о животном
+        const animal = animalsData[animalType];
+        if (animal) {
+            document.getElementById('animal-image').src = animal.image;
+            document.getElementById('animal-name').textContent = animal.name;
+            document.getElementById('animal-type').textContent = `${animal.type} • Найден ${animal.foundDate}`;
+            document.getElementById('animal-description').textContent = animal.description;
+            document.getElementById('animal-gender').textContent = animal.gender;
+            document.getElementById('animal-age').textContent = animal.age;
+            document.getElementById('animal-size').textContent = animal.size;
+            document.getElementById('animal-location').textContent = animal.location;
+            
+            // Обновляем заголовок страницы
+            document.title = `WebPets - ${animal.name}`;
+        }
+    </script>
+</body>
+</html>

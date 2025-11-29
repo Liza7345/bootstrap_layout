@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebPets - Главная</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        .custom-modal .modal-content {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .input-group-text {
+            background-color: #f8f9fa;
+            border-right: none;
+        }
+        .form-control {
+            border-left: none;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #ced4da;
+        }
+        .btn-login {
+            background-color: #0d6efd;
+            border-radius: 8px;
+            padding: 10px 0;
+            font-weight: 500;
+        }
+        .remember-me {
+            font-size: 14px;
+        }
+        .form-check-input:checked {
+            background-color: #198754;
+            border-color: #198754;
+        }
+        .registration-link, .forgot-link {
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .registration-link:hover, .forgot-link:hover {
+            text-decoration: underline;
+        }
+        .nav-link {
+            font-weight: 500;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .feature-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+        }
+        .animal-card {
+            transition: transform 0.3s;
+        }
+        .animal-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="index.html">WebPets</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Главная</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">О нас</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Услуги
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item" href="#">Выгул собак</a></li>
+                  <li><a class="dropdown-item" href="#">Передержка</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Ветеринарная помощь</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="search.html">Поиск животных</a>
+              </li>
+            </ul>
+            <form class="d-flex">
+              <input class="form-control me-2" type="search" placeholder="Поиск" aria-label="Search">
+              <button class="btn btn-outline-primary" type="submit">Найти</button>
+            </form>
+            <button type="button" class="btn btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                 Вход
+            </button>
+          </div>
+        </div>
+      </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Забота о ваших питомцах</h1>
+            <p class="lead mb-4">Найдите надежных ситтеров, выгульщиков и ветеринаров для ваших любимцев</p>
+            <a class="btn btn-light btn-lg px-4" href="register.html">Начать сейчас</a>
+        </div>
+    </section>
+
+    <!-- Слайдер с животными -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Наши подопечные</h2>
+            <div id="animalsCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#animalsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#animalsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#animalsCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#animalsCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                </div>
+                <div class="carousel-inner rounded">
+                    <div class="carousel-item active" data-bs-interval="2500">
+                        <img src="image/Кролик.jpg" class="d-block w-100" alt="Кролик">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                            <h5>Кролик</h5>
+                            <p>Милый и пушистый кролик ищет заботливого хозяина</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="2500">
+                        <img src="image/Ёжик.jpg" class="d-block w-100" alt="Ёжик">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                            <h5>Ёжик</h5>
+                            <p>Колючий, но очень дружелюбный ёжик</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="2500">
+                        <img src="image/Змея.jpg" class="d-block w-100" alt="Змея">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                            <h5>Змея</h5>
+                            <p>Экзотическая змея для любителей необычных питомцев</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="2500">
+                        <img src="image/Енот.jpg" class="d-block w-100" alt="Енот">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                            <h5>Енот</h5>
+                            <p>Любознательный и активный енот-полоскун</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#animalsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Предыдущий</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#animalsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Следующий</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция с карточками -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Наши услуги</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-house-door-fill text-primary display-4 mb-3"></i>
+                            <h5 class="card-title">Передержка</h5>
+                            <p class="card-text">Надежные ситтеры позаботятся о вашем питомце, пока вас нет дома.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-bicycle text-success display-4 mb-3"></i>
+                            <h5 class="card-title">Выгул собак</h5>
+                            <p class="card-text">Активные прогулки для вашего питомца в удобное для вас время.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-heart-pulse text-danger display-4 mb-3"></i>
+                            <h5 class="card-title">Ветеринарная помощь</h5>
+                            <p class="card-text">Квалифицированные ветеринары окажут помощь вашему питомцу.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно входа -->
+    <div class="modal fade custom-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title w-100 text-center fw-bold" id="loginModalLabel">Вход в аккаунт</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 pt-0">
+                    <!-- Поле логина -->
+                    <div class="mb-3">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input type="text" class="form-control border-start-0" placeholder="Логин или email">
+                        </div>
+                    </div>
+                    
+                    <!-- Поле пароля -->
+                    <div class="mb-3">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password" class="form-control border-start-0" placeholder="Пароль">
+                        </div>
+                    </div>
+                    
+                    <!-- Запомнить меня -->
+                    <div class="mb-3 d-flex justify-content-between align-items-center remember-me">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Запомнить меня
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопка входа -->
+                    <div class="d-grid mb-3">
+                        <a href="profile.html" class="btn btn-primary btn-login">Войти</a>
+                    </div>
+                    
+                    <!-- Регистрация -->
+                    <div class="text-center mb-3">
+                        <a href="register.html" class="registration-link d-flex align-items-center justify-content-center text-decoration-none">
+                            Регистрация
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Забыли логин/пароль -->
+                    <div class="text-center">
+                        <a href="#" class="forgot-link d-block text-decoration-none mb-1">Забыли логин?</a>
+                        <a href="#" class="forgot-link d-block text-decoration-none">Забыли пароль?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
